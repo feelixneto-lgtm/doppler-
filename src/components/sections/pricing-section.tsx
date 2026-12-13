@@ -5,7 +5,7 @@ import { ArrowRight, Check, ShieldCheck } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { course, plans } from "@/content"
+import { course, planUrl, plans } from "@/content"
 import { cn } from "@/lib/utils"
 
 export function PricingSection() {
@@ -34,7 +34,7 @@ export function PricingSection() {
               <CardContent className="flex flex-1 flex-col px-7">
                 <div className="mb-7">
                   <span className="text-4xl font-bold tabular-nums lg:text-5xl">{tier.price}</span>
-                  {tier.installments && <p className="mt-1 text-sm text-muted-foreground">{tier.installments}</p>}
+                  <p className="mt-1 text-sm text-muted-foreground">{course.installments}</p>
                 </div>
                 <ul className="flex flex-col gap-3">
                   {tier.features.map((feature) => (
@@ -47,7 +47,7 @@ export function PricingSection() {
               </CardContent>
               <CardFooter className="p-7">
                 <Button className="w-full" size="lg" variant={tier.popular ? "default" : "outline"} asChild>
-                  <a href={course.checkoutUrl} aria-label={`Inscrever-se no plano ${tier.name}`}>
+                  <a href={planUrl(tier.name)} target={course.checkoutUrl.startsWith("#") ? "_blank" : undefined} rel="noreferrer" aria-label={`Inscrever-se no plano ${tier.name}`}>
                     Quero este plano <ArrowRight aria-hidden />
                   </a>
                 </Button>

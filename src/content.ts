@@ -6,10 +6,12 @@
 export const course = {
   brand: "Doppler Neurovascular",
   turma: "Turma 2027",
-  // Link do checkout (Hotmart, Eduzz, Kiwify, Stripe…)
+  // Link do checkout (Hotmart, Eduzz, Kiwify, Stripe…). Enquanto ficar
+  // "#investimento", os botões dos planos abrem o WhatsApp.
   checkoutUrl: "#investimento",
   // WhatsApp com DDI+DDD, só números. Ex.: "5511999999999"
-  whatsapp: "",
+  whatsapp: "5541991162112",
+  installments: "ou em até 6x no cartão",
   format: "Online, presencial e prática em pacientes reais",
   startDate: "Início em março de 2027",
   workload: "40h",
@@ -39,8 +41,7 @@ export const plans = [
     name: "Online",
     description: "Todo o conteúdo teórico para estudar no seu ritmo.",
     price: "R$ 1.000",
-    installments: "",
-    features: [
+        features: [
       "Todas as aulas online",
       "Material didático",
     ],
@@ -51,8 +52,7 @@ export const plans = [
     name: "Teórico + Presencial",
     description: "Um dia inteiro de aula presencial com o professor, aprendendo a usar o aparelho.",
     price: "R$ 1.500",
-    installments: "",
-    features: [
+        features: [
       "Tudo do plano Online",
       "1 dia inteiro de aula presencial com o professor",
       "Como ajustar e usar o aparelho na prática",
@@ -65,8 +65,7 @@ export const plans = [
     name: "Teórico + Presencial + Prático",
     description: "Faça exames em pacientes reais com o professor ao seu lado.",
     price: "R$ 3.000",
-    installments: "",
-    features: [
+        features: [
       "Tudo do plano Teórico + Presencial",
       "10 exames por aluno em pacientes reais",
       "Doppler transcraniano, carótidas e vertebrais",
@@ -75,3 +74,10 @@ export const plans = [
     popular: true,
   },
 ];
+
+// Link do botão de cada plano: checkout, se houver; senão, WhatsApp com mensagem pronta.
+export function planUrl(planName: string) {
+  if (!course.checkoutUrl.startsWith("#")) return course.checkoutUrl
+  const msg = `Olá! Tenho interesse no curso de Doppler, plano ${planName}.`
+  return `https://wa.me/${course.whatsapp}?text=${encodeURIComponent(msg)}`
+}

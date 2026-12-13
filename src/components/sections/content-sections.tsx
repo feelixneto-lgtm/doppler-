@@ -225,7 +225,7 @@ const faqs = [
   { q: "Como funciona a parte prática?", a: "No plano Teórico + Presencial há um dia inteiro de aula com o professor, com data a confirmar, para aprender a ajustar e usar o aparelho. No plano Teórico + Presencial + Prático você também realiza 10 exames em pacientes reais (Doppler transcraniano, carótidas e vertebrais) com o professor ao seu lado." },
   { q: "Por quanto tempo terei acesso às aulas?", a: "O acesso às aulas gravadas é de 12 meses a partir da compra, para assistir quantas vezes quiser." },
   { q: "Recebo certificado?", a: "Sim. Ao concluir o curso você recebe certificado com a carga horária correspondente ao plano escolhido." },
-  { q: "Posso parcelar?", a: "Sim, em até 12 vezes no cartão. Também é possível pagar à vista via Pix." },
+  { q: "Posso parcelar?", a: "Sim, em até 6 vezes no cartão de crédito." },
   { q: "E se eu não gostar?", a: "Você tem 7 dias de garantia após a compra para pedir reembolso integral." },
 ]
 
