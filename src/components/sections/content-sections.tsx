@@ -1,64 +1,39 @@
-import type { ReactNode } from "react"
-import { motion } from "framer-motion"
-import {
-  Activity,
-  Baby,
-  Brain,
-  HeartPulse,
-  Plus,
-  ScanLine,
-  Waves,
-  Zap,
-} from "lucide-react"
+import { Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { course, instructor } from "@/content"
 
-function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-primary">{children}</p>
-}
-
-const reveal = {
-  initial: { opacity: 0, y: 18 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.5, ease: "easeOut" },
-} as const
+const h2 = "display text-[2.6rem] sm:text-5xl lg:text-6xl"
 
 // ── Aplicações clínicas ─────────────────────────────────────
 const applications = [
-  { icon: Brain, title: "AVC e estenose", text: "Identifique estenoses e oclusões extra e intracranianas que mudam a conduta no AVC isquêmico." },
-  { icon: Activity, title: "Vasoespasmo pós-HSA", text: "Acompanhe velocidades e o índice de Lindegaard à beira do leito, dia após dia." },
-  { icon: Zap, title: "Microembolia", text: "Reconheça sinais microembólicos (HITS) na monitorização de carótidas sintomáticas." },
-  { icon: HeartPulse, title: "Shunt direita-esquerda", text: "Realize o teste de microbolhas para investigar forame oval patente." },
-  { icon: Baby, title: "Anemia falciforme", text: "Aplique o protocolo de rastreamento do risco de AVC em crianças com doença falciforme." },
-  { icon: ScanLine, title: "Parada circulatória cerebral", text: "Entenda os padrões espectrais usados como exame complementar na morte encefálica." },
+  { title: "AVC e estenose", text: "Identifique estenoses e oclusões extra e intracranianas que mudam a conduta no AVC isquêmico." },
+  { title: "Vasoespasmo pós-HSA", text: "Acompanhe velocidades e o índice de Lindegaard à beira do leito, dia após dia." },
+  { title: "Microembolia", text: "Reconheça sinais microembólicos (HITS) na monitorização de carótidas sintomáticas." },
+  { title: "Shunt direita-esquerda", text: "Realize o teste de microbolhas para investigar forame oval patente." },
+  { title: "Anemia falciforme", text: "Aplique o protocolo de rastreamento do risco de AVC em crianças com doença falciforme." },
+  { title: "Parada circulatória cerebral", text: "Entenda os padrões espectrais usados como exame complementar na morte encefálica." },
 ]
 
 export function ApplicationsSection() {
   return (
     <section className="scroll-mt-20 py-24" id="curso">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <motion.div {...reveal} className="max-w-2xl">
-          <Eyebrow>Por que dominar o Doppler</Eyebrow>
-          <h2 className="font-display text-4xl font-semibold tracking-tight lg:text-5xl">
-            Um exame à beira do leito que responde perguntas urgentes
-          </h2>
-          <p className="mt-5 text-lg text-muted-foreground">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h2 className={h2}>Um exame à beira do leito que responde perguntas urgentes</h2>
+          <p className="mt-6 max-w-md text-muted-foreground">
             Não invasivo, repetível e em tempo real. Bem executado, o Doppler neurovascular entra direto na decisão
             clínica.
           </p>
-        </motion.div>
-
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {applications.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="bg-card p-7">
-              <Icon className="size-6 text-arterial" aria-hidden />
-              <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+        </div>
+        <dl className="grid gap-x-10 sm:grid-cols-2">
+          {applications.map(({ title, text }) => (
+            <div key={title} className="border-t border-ink/15 py-5">
+              <dt className="font-semibold">{title}</dt>
+              <dd className="mt-1.5 text-[15px] text-muted-foreground">{text}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )
@@ -77,33 +52,28 @@ const modules = [
 
 export function CurriculumSection() {
   return (
-    <section className="scroll-mt-20 border-y bg-card py-24" id="conteudo">
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <motion.div {...reveal} className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow>Conteúdo programático</Eyebrow>
-          <h2 className="font-display text-4xl font-semibold tracking-tight lg:text-5xl">Da física ao laudo, em {course.modulesCount} módulos</h2>
-          <p className="mt-5 text-muted-foreground">
+    <section className="scroll-mt-20 bg-white py-24" id="conteudo">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className={h2}>Da física ao laudo, em {course.modulesCount} módulos</h2>
+          <p className="mt-6 max-w-md text-muted-foreground">
             Uma sequência pensada para quem está começando e para quem já faz o exame, mas quer segurança na
-            interpretação.
+            interpretação. {course.format}.
           </p>
-          <p className="mt-6 inline-flex rounded-full bg-secondary px-4 py-2 text-sm font-medium">{course.format}</p>
-        </motion.div>
+        </div>
 
-        <ol className="divide-y border-y">
+        <ol className="border-b border-ink/15">
           {modules.map((m, i) => (
-            <li key={m.title}>
+            <li key={m.title} className="border-t border-ink/15">
               <details className="group py-5" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center gap-5 [&::-webkit-details-marker]:hidden">
-                  <span className="font-mono text-sm text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <summary className="flex cursor-pointer list-none items-baseline gap-5 [&::-webkit-details-marker]:hidden">
+                  <span className="w-20 shrink-0 text-sm text-muted-foreground">Módulo {i + 1}</span>
                   <span className="flex-1 text-lg font-semibold">{m.title}</span>
-                  <Plus className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden />
+                  <Plus className="size-5 shrink-0 self-center text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden />
                 </summary>
-                <ul className="mt-4 space-y-2 pl-10">
+                <ul className="mt-3 space-y-1.5 pl-[6.25rem] text-muted-foreground max-sm:pl-0">
                   {m.topics.map((t) => (
-                    <li key={t} className="flex gap-3 text-muted-foreground">
-                      <span className="mt-2.5 h-px w-3 shrink-0 bg-arterial" aria-hidden />
-                      {t}
-                    </li>
+                    <li key={t}>{t}</li>
                   ))}
                 </ul>
               </details>
@@ -117,32 +87,34 @@ export function CurriculumSection() {
 
 // ── Critérios na prática ────────────────────────────────────
 const criteria = [
-  { value: "≥ 230 cm/s", label: "VPS na carótida interna", meaning: "sugere estenose ≥ 70% (consenso SRU)" },
-  { value: "> 3", label: "Índice de Lindegaard", meaning: "favorece vasoespasmo sobre hiperfluxo após HSA" },
-  { value: "≥ 200 cm/s", label: "Velocidade média máxima (TAMMV)", meaning: "exame anormal no rastreamento da anemia falciforme" },
+  { value: "≥ 230", unit: "cm/s", label: "VPS na carótida interna", meaning: "Sugere estenose ≥ 70% pelo consenso da SRU." },
+  { value: "> 3", unit: "", label: "Índice de Lindegaard", meaning: "Favorece vasoespasmo, e não hiperfluxo, após HSA." },
+  { value: "≥ 200", unit: "cm/s", label: "Velocidade média máxima (TAMMV)", meaning: "Exame anormal no rastreamento da anemia falciforme." },
 ]
 
 export function CriteriaSection() {
   return (
-    <section className="bg-ink py-24 text-white">
+    <section className="py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <motion.div {...reveal} className="max-w-2xl">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-signal">O que você vai dominar</p>
-          <h2 className="font-display text-4xl font-semibold tracking-tight lg:text-5xl">Números que precisam estar na ponta da língua</h2>
-          <p className="mt-5 text-lg text-white/65">
-            E, mais importante, saber quando eles enganam: ângulo, hiperfluxo, colaterais e condições sistêmicas.
-          </p>
-        </motion.div>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <h2 className={`${h2} max-w-3xl`}>Números que precisam estar na ponta da língua</h2>
+        <p className="mt-6 max-w-xl text-muted-foreground">
+          E, mais importante, saber quando eles enganam: ângulo de insonação, hiperfluxo, colaterais e condições
+          sistêmicas.
+        </p>
+        <dl className="mt-12 border-b border-ink/15">
           {criteria.map((c) => (
-            <div key={c.label} className="rounded-2xl border border-white/10 bg-ink-soft p-7">
-              <Waves className="size-5 text-venous" aria-hidden />
-              <p className="mt-6 font-mono text-4xl text-signal tabular-nums">{c.value}</p>
-              <p className="mt-3 font-semibold">{c.label}</p>
-              <p className="mt-1 text-sm text-white/60">{c.meaning}</p>
+            <div key={c.label} className="grid gap-x-8 gap-y-1 border-t border-ink/15 py-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-baseline">
+              <dd className="display order-first text-5xl text-arterial tabular-nums sm:text-6xl">
+                {c.value}
+                {c.unit && <span className="ml-2 text-xl font-semibold text-muted-foreground" style={{ fontStretch: "100%" }}>{c.unit}</span>}
+              </dd>
+              <div>
+                <dt className="text-lg font-semibold">{c.label}</dt>
+                <dd className="text-muted-foreground">{c.meaning}</dd>
+              </div>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )
@@ -160,19 +132,18 @@ const audience = [
 
 export function AudienceSection() {
   return (
-    <section className="py-24">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
-        <motion.div {...reveal}>
-          <Eyebrow>Para quem é</Eyebrow>
-          <h2 className="font-display text-4xl font-semibold tracking-tight lg:text-5xl">Feito para médicos que querem fazer e laudar o exame</h2>
-          <p className="mt-5 text-muted-foreground">
+    <section className="bg-gel py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h2 className={h2}>Para médicos que querem fazer e laudar o exame</h2>
+          <p className="mt-6 max-w-md text-muted-foreground">
             Não é preciso experiência prévia com Doppler. É preciso vontade de praticar: o curso foi desenhado para
             você sair fazendo o exame com método.
           </p>
-        </motion.div>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        </div>
+        <ul className="grid gap-x-10 self-end sm:grid-cols-2">
           {audience.map((a) => (
-            <li key={a} className="rounded-xl border bg-card px-5 py-4 text-sm font-medium">{a}</li>
+            <li key={a} className="border-t border-ink/15 py-4 font-medium">{a}</li>
           ))}
         </ul>
       </div>
@@ -183,37 +154,30 @@ export function AudienceSection() {
 // ── Instrutor ───────────────────────────────────────────────
 export function InstructorSection() {
   return (
-    <section className="scroll-mt-20 border-y bg-card py-24" id="instrutor">
-      <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[300px_1fr]">
+    <section className="scroll-mt-20 bg-white py-24" id="instrutor">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
         <img
           src={instructor.photo}
           alt={`Foto de ${instructor.name}`}
           width={640}
           height={800}
           loading="lazy"
-          className="aspect-[4/5] w-full max-w-[300px] rounded-2xl bg-ink object-cover"
+          className="aspect-[4/5] w-full max-w-[320px] rounded-lg bg-console object-cover"
         />
-        <motion.div {...reveal}>
-          <Eyebrow>Quem ensina</Eyebrow>
-          <h2 className="font-display text-4xl font-semibold tracking-tight">{instructor.name}</h2>
-          <p className="mt-1 text-muted-foreground">{instructor.title}</p>
-          <dl className="mt-5 flex flex-wrap gap-2">
-            {instructor.registrations.map(([k, v]) => (
-              <div key={v} className="rounded-full border bg-background px-3.5 py-1.5 text-sm">
-                <dt className="inline font-medium">{k}</dt> <dd className="inline tabular-nums text-muted-foreground">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 leading-relaxed">{instructor.bio}</p>
-          <ul className="mt-6 space-y-2">
+        <div>
+          <p className="text-muted-foreground">Quem ensina</p>
+          <h2 className="display mt-2 text-5xl sm:text-6xl">{instructor.name}</h2>
+          <p className="mt-3 text-lg">{instructor.title}</p>
+          <p className="mt-1 text-sm text-muted-foreground tabular-nums">
+            {instructor.registrations.map(([k, v]) => `${k} ${v}`).join(", ")}
+          </p>
+          <p className="mt-6 max-w-2xl">{instructor.bio}</p>
+          <ul className="mt-6 max-w-2xl border-b border-ink/15 text-[15px] text-muted-foreground">
             {instructor.credentials.map((c) => (
-              <li key={c} className="flex gap-3 text-sm text-muted-foreground">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-arterial" aria-hidden />
-                {c}
-              </li>
+              <li key={c} className="border-t border-ink/15 py-2.5">{c}</li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -232,19 +196,16 @@ const faqs = [
 export function FaqSection() {
   return (
     <section className="scroll-mt-20 py-24" id="faq">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <div className="text-center">
-          <Eyebrow>Dúvidas frequentes</Eyebrow>
-          <h2 className="font-display text-4xl font-semibold tracking-tight">Perguntas e respostas</h2>
-        </div>
-        <div className="mt-12 divide-y rounded-2xl border bg-card">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <h2 className={h2}>Perguntas frequentes</h2>
+        <div className="border-b border-ink/15">
           {faqs.map((f) => (
-            <details key={f.q} className="group px-6 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group border-t border-ink/15 py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <Plus className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden />
               </summary>
-              <p className="mt-3 text-muted-foreground">{f.a}</p>
+              <p className="mt-3 max-w-2xl text-muted-foreground">{f.a}</p>
             </details>
           ))}
         </div>
@@ -256,15 +217,18 @@ export function FaqSection() {
 // ── CTA final ───────────────────────────────────────────────
 export function FinalCta() {
   return (
-    <section className="px-5 pb-24 sm:px-8">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl bg-ink px-8 py-16 text-center text-white sm:px-16">
-        <h2 className="font-display text-4xl font-semibold tracking-tight lg:text-5xl">
-          Sua próxima janela temporal
-          <br className="hidden sm:block" /> pode ser a mais fácil que você já encontrou
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-white/65">{course.turma} · {course.startDate}. Vagas presenciais limitadas.</p>
-        <Button size="lg" variant="signal" className="mt-9" asChild>
-          <a href={course.checkoutUrl}>Garantir minha vaga</a>
+    <section className="bg-console py-24 text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div>
+          <h2 className="display max-w-3xl text-5xl sm:text-6xl lg:text-7xl">
+            Sua próxima janela temporal pode ser a mais fácil que você já encontrou
+          </h2>
+          <p className="mt-6 text-white/65">
+            {course.turma}, {course.startDate.charAt(0).toLowerCase() + course.startDate.slice(1)}. Vagas presenciais limitadas.
+          </p>
+        </div>
+        <Button size="lg" variant="light" asChild>
+          <a href={course.checkoutUrl}>Ver planos e valores</a>
         </Button>
       </div>
     </section>

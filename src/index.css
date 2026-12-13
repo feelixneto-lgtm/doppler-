@@ -1,65 +1,68 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--foreground);
-  --color-accent: var(--secondary);
-  --color-accent-foreground: var(--foreground);
-  --color-destructive: var(--arterial);
-  --color-destructive-foreground: #fff;
-  --color-border: var(--border);
-  --color-input: var(--border);
-  --color-ring: var(--primary);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--ink);
+  --color-muted: var(--gel);
+  --color-muted-foreground: var(--ink-muted);
+  --color-primary: var(--doppler-blue);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--gel);
+  --color-secondary-foreground: var(--ink);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--doppler-blue);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-arterial: var(--arterial);
-  --color-venous: var(--venous);
-  --color-signal: var(--signal);
+  --color-console: var(--console);
+  --color-gel: var(--gel);
+  --color-arterial: var(--doppler-red);
+  --color-venous: var(--doppler-blue);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 }
 
 :root {
-  --background: #f6f5f1;
-  --foreground: #0d1b2a;
-  --card: #ffffff;
-  --muted: #ebe9e3;
-  --muted-foreground: #4f5b67;
-  --primary: #0f4c75;
-  --primary-foreground: #ffffff;
-  --secondary: #e4ecf2;
-  --border: #dad7cf;
-  --ink: #07131f;
-  --ink-soft: #0e2234;
-  --arterial: #d2343f;
-  --venous: #2f7bd8;
-  --signal: #5fe0c8;
+  --paper: #f2f5f7;
+  --ink: #0f2130;
+  --ink-muted: #4c5d6b;
+  --console: #0a1723;
+  --gel: #dce6ec;
+  --line: #cfdae1;
+  --doppler-red: #c8323c;
+  --doppler-blue: #1e5ebe;
 }
 
 html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
+
+/* Títulos condensados, como os rótulos da tela do aparelho */
+.display {
+  font-stretch: 72%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+
+:focus-visible { outline: 2px solid var(--doppler-blue); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.animate-sweep { animation: sweep 4.5s linear infinite; }

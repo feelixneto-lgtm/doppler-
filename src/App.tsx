@@ -26,12 +26,12 @@ const nav = [
 
 function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/80 text-white backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-console/90 text-white backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#" className="flex items-center gap-2.5 font-semibold">
           <svg viewBox="0 0 32 32" className="size-7" aria-hidden>
-            <rect width="32" height="32" rx="8" fill="#0e2234" />
-            <path d="M4 20h5l3-11 4 15 3-9 2 5h7" fill="none" stroke="#5fe0c8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <rect width="32" height="32" rx="6" fill="#1e5ebe" />
+            <path d="M4 20h5l3-11 4 15 3-9 2 5h7" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           {course.brand}
         </a>
@@ -40,8 +40,8 @@ function Header() {
             <a key={href} href={href} className="transition-colors hover:text-white">{label}</a>
           ))}
         </nav>
-        <Button size="sm" variant="signal" asChild>
-          <a href={course.checkoutUrl}>Garantir vaga</a>
+        <Button size="sm" variant="light" asChild>
+          <a href={course.checkoutUrl}>Planos</a>
         </Button>
       </div>
     </header>
@@ -53,7 +53,7 @@ function Footer() {
     <footer className="border-t py-10 text-sm text-muted-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>© {new Date().getFullYear()} {course.brand}. Todos os direitos reservados.</p>
-        <p className="max-w-md sm:text-right">Responsável: {instructor.name} · {instructor.registrations.map(([k, v]) => `${k} ${v}`).join(" · ")}. Curso destinado a médicos; o conteúdo é educacional e não substitui o julgamento clínico.</p>
+        <p className="max-w-md sm:text-right">Responsável: {instructor.name}, {instructor.registrations.map(([k, v]) => `${k} ${v}`).join(", ")}. Curso destinado a médicos; o conteúdo é educacional e não substitui o julgamento clínico.</p>
       </div>
     </footer>
   )

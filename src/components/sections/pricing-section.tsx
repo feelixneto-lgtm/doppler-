@@ -1,63 +1,62 @@
-// Estrutura baseada em "Pricing Section 1" (shadcnstore) do 21st.dev:
+// Ponto de partida: "Pricing Section 1" (shadcnstore) do 21st.dev, redesenhado.
 // https://21st.dev/@shadcnstore/components/pricing-section-1
-import { ArrowRight, Check, MapPin, ShieldCheck } from "lucide-react"
-
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { course, planUrl, plans, venue } from "@/content"
 import { cn } from "@/lib/utils"
+
+const viaWhatsApp = course.checkoutUrl.startsWith("#")
 
 export function PricingSection() {
   return (
     <section className="scroll-mt-20 py-24" id="investimento">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <header className="mb-12 text-center">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-primary">Investimento</p>
-          <h2 className="font-display text-4xl font-semibold tracking-tight lg:text-5xl">Escolha como quer aprender</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Três formas de aprender, do conteúdo online à prática em pacientes reais. Vagas presenciais limitadas.
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
+          <h2 className="display text-[2.6rem] sm:text-5xl lg:text-6xl">Escolha como quer aprender</h2>
+          <p className="max-w-xl text-muted-foreground">
+            Do conteúdo online à prática em pacientes reais. Cada plano inclui o anterior. Todos em{" "}
+            {course.installments.replace(/^ou /, "")}. Vagas presenciais limitadas.
           </p>
-        </header>
+        </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {plans.map((tier) => (
-            <Card
-              key={tier.id}
-              className={cn("flex flex-col overflow-hidden", tier.popular && "border-primary shadow-xl shadow-primary/10 ring-1 ring-primary")}
-            >
-              <CardHeader className="p-7">
-                <div className="h-6">{tier.popular ? <Badge className="whitespace-nowrap">Mais completo</Badge> : null}</div>
-                <CardTitle className="text-xl font-bold leading-tight lg:min-h-[2.5em]">{tier.name}</CardTitle>
-                <p className="text-sm text-muted-foreground lg:min-h-[2.5rem]">{tier.description}</p>
-              </CardHeader>
-              <CardContent className="flex flex-1 flex-col px-7">
-                <div className="mb-7">
-                  <span className="text-4xl font-bold tabular-nums lg:text-5xl">{tier.price}</span>
-                  <p className="mt-1 text-sm text-muted-foreground">{course.installments}</p>
-                </div>
-                <ul className="flex flex-col gap-3">
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          {plans.map((tier) => {
+            const dark = tier.popular
+            return (
+              <article
+                key={tier.id}
+                className={cn(
+                  "flex flex-col rounded-lg p-7",
+                  dark ? "bg-console text-white" : "border border-ink/15 bg-white",
+                )}
+              >
+                <p className={cn("text-sm", dark ? "text-[#7fb2f0]" : "text-muted-foreground")}>
+                  {dark ? "Mais completo" : tier.id === "online" ? "Só teoria" : "Teoria e aula presencial"}
+                </p>
+                <h3 className="mt-1 text-xl font-semibold leading-tight">{tier.name}</h3>
+                <p className={cn("mt-2 text-[15px]", dark ? "text-white/70" : "text-muted-foreground")}>{tier.description}</p>
+
+                <p className="display mt-6 text-6xl tabular-nums">{tier.price}</p>
+                <p className={cn("mt-1 text-sm", dark ? "text-white/60" : "text-muted-foreground")}>{course.installments}</p>
+
+                <ul className={cn("mt-6 flex-1 border-b text-[15px]", dark ? "border-white/15" : "border-ink/15")}>
                   {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                      <span className="text-sm">{feature}</span>
+                    <li key={feature} className={cn("border-t py-2.5", dark ? "border-white/15" : "border-ink/15")}>
+                      {feature}
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-              <CardFooter className="p-7">
-                <Button className="w-full" size="lg" variant={tier.popular ? "default" : "outline"} asChild>
-                  <a href={planUrl(tier.name)} target={course.checkoutUrl.startsWith("#") ? "_blank" : undefined} rel="noreferrer" aria-label={`Inscrever-se no plano ${tier.name}`}>
-                    Quero este plano <ArrowRight aria-hidden />
+
+                <Button className="mt-7 w-full" size="lg" variant={dark ? "light" : "outline"} asChild>
+                  <a href={planUrl(tier.name)} target={viaWhatsApp ? "_blank" : undefined} rel="noreferrer">
+                    {viaWhatsApp ? "Reservar pelo WhatsApp" : `Comprar plano ${tier.name}`}
                   </a>
                 </Button>
-              </CardFooter>
-            </Card>
-          ))}
+              </article>
+            )
+          })}
         </div>
 
-        <div className="mt-10 grid gap-4">
-        <div className="grid overflow-hidden rounded-2xl border bg-card sm:grid-cols-[minmax(0,320px)_1fr]">
+        <div className="mt-4 grid overflow-hidden rounded-lg border border-ink/15 bg-white sm:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
           <img
             src={venue.photo}
             alt={`Fachada do ${venue.name}`}
@@ -66,25 +65,24 @@ export function PricingSection() {
             loading="lazy"
             className="aspect-[8/7] h-full w-full object-cover"
           />
-          <div className="flex flex-col justify-center gap-2 p-7">
-            <p className="flex items-center gap-2 text-sm font-semibold text-arterial">
-              <MapPin className="size-4" aria-hidden /> Local das aulas presenciais e práticas
+          <div className="flex flex-col justify-center p-7 sm:p-10">
+            <p className="text-sm text-muted-foreground">Aulas presenciais e práticas</p>
+            <h3 className="display mt-1 text-4xl sm:text-5xl">{venue.name}</h3>
+            <p className="mt-3 text-muted-foreground">
+              {venue.street}
+              <br />
+              {venue.city}
             </p>
-            <h3 className="font-display text-3xl font-semibold tracking-tight">{venue.name}</h3>
-            <p className="text-muted-foreground">{venue.street}<br />{venue.city}</p>
-            <a href={venue.mapUrl} target="_blank" rel="noreferrer" className="mt-1 font-semibold text-primary underline-offset-4 hover:underline">
+            <a href={venue.mapUrl} target="_blank" rel="noreferrer" className="mt-4 self-start font-semibold text-primary underline underline-offset-4 hover:no-underline">
               Ver no mapa
             </a>
           </div>
         </div>
-        <div className="flex items-start gap-3 rounded-2xl border bg-card p-5">
-          <ShieldCheck className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden />
-          <p className="text-sm text-muted-foreground">
-            <strong className="text-foreground">Garantia de 7 dias.</strong> Se o curso não for para você, peça o
-            reembolso integral em até 7 dias após a compra, sem precisar justificar.
-          </p>
-        </div>
-        </div>
+
+        <p className="mt-6 max-w-2xl text-[15px] text-muted-foreground">
+          <strong className="text-foreground">Garantia de 7 dias.</strong> Se o curso não for para você, peça o
+          reembolso integral em até 7 dias após a compra, sem precisar justificar.
+        </p>
       </div>
     </section>
   )
