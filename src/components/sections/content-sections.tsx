@@ -212,7 +212,7 @@ export function InstructorSection() {
 // ── FAQ ─────────────────────────────────────────────────────
 const faqs = [
   { q: "Preciso ter experiência com ultrassom?", a: "Não. O curso começa pela física e pelos ajustes do aparelho. Quem já faz o exame aproveita os módulos de aplicações, armadilhas e casos." },
-  { q: "Como funciona a parte prática?", a: "No plano Online + Hands-on há um encontro presencial em grupo pequeno, com treino supervisionado de janelas transcranianas, carótidas e vertebrais." },
+  { q: "Como funciona a parte prática?", a: "No plano Teórico + Presencial há um dia inteiro de aula com o professor, com data a confirmar, para aprender a ajustar e usar o aparelho. No plano Teórico + Presencial + Prático você também realiza 10 exames em pacientes reais (Doppler transcraniano, carótidas e vertebrais) com o professor ao seu lado." },
   { q: "Por quanto tempo terei acesso às aulas?", a: "O acesso às aulas gravadas é de 12 meses a partir da compra, para assistir quantas vezes quiser." },
   { q: "Recebo certificado?", a: "Sim. Ao concluir o curso você recebe certificado com a carga horária correspondente ao plano escolhido." },
   { q: "Posso parcelar?", a: "Sim, em até 12 vezes no cartão. Também é possível pagar à vista via Pix." },
@@ -252,7 +252,7 @@ export function FinalCta() {
           Sua próxima janela temporal
           <br className="hidden sm:block" /> pode ser a mais fácil que você já encontrou
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-white/65">{course.turma} · {course.startDate}. Vagas limitadas no hands-on.</p>
+        <p className="mx-auto mt-5 max-w-xl text-white/65">{course.turma} · {course.startDate}. Vagas presenciais limitadas.</p>
         <Button size="lg" variant="signal" className="mt-9" asChild>
           <a href={course.checkoutUrl}>Garantir minha vaga</a>
         </Button>

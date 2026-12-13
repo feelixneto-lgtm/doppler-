@@ -11,32 +11,30 @@ import { cn } from "@/lib/utils"
 export function PricingSection() {
   return (
     <section className="scroll-mt-20 py-24" id="investimento">
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <header className="mb-12 text-center">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-primary">Investimento</p>
           <h2 className="font-display text-4xl font-semibold tracking-tight lg:text-5xl">Escolha como quer aprender</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Vagas do hands-on são limitadas para garantir tempo de aparelho para cada aluno.
+            Três formas de aprender, do conteúdo online à prática em pacientes reais. Vagas presenciais limitadas.
           </p>
         </header>
 
-        <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+        <div className="grid gap-6 lg:grid-cols-3">
           {plans.map((tier) => (
             <Card
               key={tier.id}
               className={cn("flex flex-col overflow-hidden", tier.popular && "border-primary shadow-xl shadow-primary/10 ring-1 ring-primary")}
             >
               <CardHeader className="p-7">
-                <div className="flex items-center justify-between gap-4">
-                  <CardTitle className="text-xl font-bold lg:text-2xl">{tier.name}</CardTitle>
-                  {tier.popular ? <Badge>Mais completo</Badge> : null}
-                </div>
-                <p className="text-sm text-muted-foreground">{tier.description}</p>
+                <div className="h-6">{tier.popular ? <Badge className="whitespace-nowrap">Mais completo</Badge> : null}</div>
+                <CardTitle className="text-xl font-bold leading-tight lg:min-h-[2.5em]">{tier.name}</CardTitle>
+                <p className="text-sm text-muted-foreground lg:min-h-[2.5rem]">{tier.description}</p>
               </CardHeader>
               <CardContent className="flex flex-1 flex-col px-7">
                 <div className="mb-7">
                   <span className="text-4xl font-bold tabular-nums lg:text-5xl">{tier.price}</span>
-                  <p className="mt-1 text-sm text-muted-foreground">{tier.installments}</p>
+                  {tier.installments && <p className="mt-1 text-sm text-muted-foreground">{tier.installments}</p>}
                 </div>
                 <ul className="flex flex-col gap-3">
                   {tier.features.map((feature) => (
