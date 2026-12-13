@@ -188,8 +188,8 @@ export function InstructorSection() {
         <img
           src={instructor.photo}
           alt={`Foto de ${instructor.name}`}
-          width={480}
-          height={600}
+          width={640}
+          height={800}
           loading="lazy"
           className="aspect-[4/5] w-full max-w-[300px] rounded-2xl bg-ink object-cover"
         />
