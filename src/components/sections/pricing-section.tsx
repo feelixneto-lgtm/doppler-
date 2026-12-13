@@ -1,11 +1,11 @@
 // Estrutura baseada em "Pricing Section 1" (shadcnstore) do 21st.dev:
 // https://21st.dev/@shadcnstore/components/pricing-section-1
-import { ArrowRight, Check, ShieldCheck } from "lucide-react"
+import { ArrowRight, Check, MapPin, ShieldCheck } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { course, planUrl, plans } from "@/content"
+import { course, planUrl, plans, venue } from "@/content"
 import { cn } from "@/lib/utils"
 
 export function PricingSection() {
@@ -56,12 +56,26 @@ export function PricingSection() {
           ))}
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-xl items-start gap-3 rounded-2xl border bg-card p-5">
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="flex items-start gap-3 rounded-2xl border bg-card p-5">
+          <MapPin className="mt-0.5 size-6 shrink-0 text-arterial" aria-hidden />
+          <div className="text-sm text-muted-foreground">
+            <p>
+              <strong className="text-foreground">Aulas presenciais e práticas: {venue.name}</strong>
+            </p>
+            <p className="mt-1">{venue.street}<br />{venue.city}</p>
+            <a href={venue.mapUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block font-semibold text-primary underline-offset-4 hover:underline">
+              Ver no mapa
+            </a>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 rounded-2xl border bg-card p-5">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden />
           <p className="text-sm text-muted-foreground">
             <strong className="text-foreground">Garantia de 7 dias.</strong> Se o curso não for para você, peça o
             reembolso integral em até 7 dias após a compra, sem precisar justificar.
           </p>
+        </div>
         </div>
       </div>
     </section>

@@ -21,6 +21,13 @@ export const course = {
   modulesCount: "7",
 };
 
+export const venue = {
+  name: "Hospital São Lucas",
+  street: "Rua Generoso Marquês, 2022 – Centro",
+  city: "Campo Largo – PR, 83601-050",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Hospital São Lucas, Rua Generoso Marquês, 2022, Campo Largo, PR"),
+};
+
 export const instructor = {
   name: "Dr. Diego de Borba Damasio",
   title: "Médico ultrassonografista",
@@ -58,6 +65,7 @@ export const plans = [
         features: [
       "Tudo do plano Online",
       "1 dia inteiro de aula presencial com o professor",
+      "No Hospital São Lucas, em Campo Largo (PR)",
       "Como ajustar e usar o aparelho na prática",
       "Data do encontro a confirmar",
     ],
@@ -70,7 +78,7 @@ export const plans = [
     price: "R$ 3.000",
         features: [
       "Tudo do plano Teórico + Presencial",
-      "10 exames por aluno em pacientes reais",
+      "10 exames por aluno em pacientes reais, no Hospital São Lucas",
       "Doppler transcraniano, carótidas e vertebrais",
       "Professor ao seu lado em cada exame",
     ],
