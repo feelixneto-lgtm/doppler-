@@ -56,15 +56,23 @@ export function PricingSection() {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <div className="flex items-start gap-3 rounded-2xl border bg-card p-5">
-          <MapPin className="mt-0.5 size-6 shrink-0 text-arterial" aria-hidden />
-          <div className="text-sm text-muted-foreground">
-            <p>
-              <strong className="text-foreground">Aulas presenciais e práticas: {venue.name}</strong>
+        <div className="mt-10 grid gap-4">
+        <div className="grid overflow-hidden rounded-2xl border bg-card sm:grid-cols-[minmax(0,320px)_1fr]">
+          <img
+            src={venue.photo}
+            alt={`Fachada do ${venue.name}`}
+            width={800}
+            height={700}
+            loading="lazy"
+            className="aspect-[8/7] h-full w-full object-cover"
+          />
+          <div className="flex flex-col justify-center gap-2 p-7">
+            <p className="flex items-center gap-2 text-sm font-semibold text-arterial">
+              <MapPin className="size-4" aria-hidden /> Local das aulas presenciais e práticas
             </p>
-            <p className="mt-1">{venue.street}<br />{venue.city}</p>
-            <a href={venue.mapUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block font-semibold text-primary underline-offset-4 hover:underline">
+            <h3 className="font-display text-3xl font-semibold tracking-tight">{venue.name}</h3>
+            <p className="text-muted-foreground">{venue.street}<br />{venue.city}</p>
+            <a href={venue.mapUrl} target="_blank" rel="noreferrer" className="mt-1 font-semibold text-primary underline-offset-4 hover:underline">
               Ver no mapa
             </a>
           </div>
