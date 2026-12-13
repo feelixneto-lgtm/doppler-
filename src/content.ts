@@ -14,7 +14,7 @@ export const course = {
   installments: "ou em até 6x no cartão",
   // Link de convite do grupo de interessados (WhatsApp, Telegram…).
   // Enquanto vazio, o botão abre o WhatsApp do professor com mensagem pronta.
-  groupUrl: "",
+  groupUrl: "https://chat.whatsapp.com/EbEOhRHZDFHCdHkZXsuGTa",
   format: "Online, presencial e prática em pacientes reais",
   startDate: "Início em março de 2027",
   workload: "40h",
