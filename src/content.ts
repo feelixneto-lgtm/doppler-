@@ -12,6 +12,9 @@ export const course = {
   // WhatsApp com DDI+DDD, só números. Ex.: "5511999999999"
   whatsapp: "5541991162112",
   installments: "ou em até 6x no cartão",
+  // Link de convite do grupo de interessados (WhatsApp, Telegram…).
+  // Enquanto vazio, o botão abre o WhatsApp do professor com mensagem pronta.
+  groupUrl: "",
   format: "Online, presencial e prática em pacientes reais",
   startDate: "Início em março de 2027",
   workload: "40h",
@@ -79,5 +82,11 @@ export const plans = [
 export function planUrl(planName: string) {
   if (!course.checkoutUrl.startsWith("#")) return course.checkoutUrl
   const msg = `Olá! Tenho interesse no curso de Doppler, plano ${planName}.`
+  return `https://wa.me/${course.whatsapp}?text=${encodeURIComponent(msg)}`
+}
+
+export function groupLink() {
+  if (course.groupUrl) return course.groupUrl
+  const msg = "Olá! Quero entrar no grupo gratuito de interessados no curso de Doppler."
   return `https://wa.me/${course.whatsapp}?text=${encodeURIComponent(msg)}`
 }

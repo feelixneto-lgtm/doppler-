@@ -9,6 +9,7 @@ import {
   FinalCta,
   InstructorSection,
 } from "@/components/sections/content-sections"
+import { GroupSection } from "@/components/sections/group-section"
 import { HeroSection } from "@/components/sections/hero-section"
 import { PricingSection } from "@/components/sections/pricing-section"
 import { Button } from "@/components/ui/button"
@@ -19,6 +20,7 @@ const nav = [
   ["Conteúdo", "#conteudo"],
   ["Instrutor", "#instrutor"],
   ["Investimento", "#investimento"],
+  ["Grupo gratuito", "#grupo"],
   ["FAQ", "#faq"],
 ]
 
@@ -69,6 +71,7 @@ export default function App() {
         <AudienceSection />
         <InstructorSection />
         <PricingSection />
+        <GroupSection />
         <FaqSection />
         <FinalCta />
       </main>
