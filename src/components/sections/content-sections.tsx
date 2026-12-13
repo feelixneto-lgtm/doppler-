@@ -182,18 +182,28 @@ export function AudienceSection() {
 
 // ── Instrutor ───────────────────────────────────────────────
 export function InstructorSection() {
-  const initials = instructor.name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("")
   return (
     <section className="scroll-mt-20 border-y bg-card py-24" id="instrutor">
-      <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[280px_1fr]">
-        {/* Troque este bloco por <img src="/foto.jpg" …> com sua foto */}
-        <div className="flex aspect-[4/5] items-center justify-center rounded-2xl bg-ink font-display text-6xl text-signal" aria-hidden>
-          {initials}
-        </div>
+      <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[300px_1fr]">
+        <img
+          src={instructor.photo}
+          alt={`Foto de ${instructor.name}`}
+          width={480}
+          height={600}
+          loading="lazy"
+          className="aspect-[4/5] w-full max-w-[300px] rounded-2xl bg-ink object-cover"
+        />
         <motion.div {...reveal}>
           <Eyebrow>Quem ensina</Eyebrow>
           <h2 className="font-display text-4xl font-semibold tracking-tight">{instructor.name}</h2>
           <p className="mt-1 text-muted-foreground">{instructor.title}</p>
+          <dl className="mt-5 flex flex-wrap gap-2">
+            {instructor.registrations.map(([k, v]) => (
+              <div key={v} className="rounded-full border bg-background px-3.5 py-1.5 text-sm">
+                <dt className="inline font-medium">{k}</dt> <dd className="inline tabular-nums text-muted-foreground">{v}</dd>
+              </div>
+            ))}
+          </dl>
           <p className="mt-6 leading-relaxed">{instructor.bio}</p>
           <ul className="mt-6 space-y-2">
             {instructor.credentials.map((c) => (

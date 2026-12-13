@@ -17,14 +17,20 @@ export const course = {
 };
 
 export const instructor = {
-  name: "Nome do Instrutor",
-  title: "Médico(a) · Neurossonologia",
-  credentials: [
-    "Formação e títulos do instrutor",
-    "Atuação em neurossonologia e ultrassom vascular",
-    "Experiência no ensino de Doppler",
+  name: "Dr. Diego de Borba Damasio",
+  title: "Médico ultrassonografista",
+  photo: "instrutor.jpg",
+  registrations: [
+    ["CRM-PR", "23.330"],
+    ["RQE", "22.702"],
+    ["RQE", "37.728"],
   ],
-  bio: "Escreva aqui um parágrafo curto sobre sua trajetória, onde você atua e por que criou este curso. Duas a quatro frases são suficientes.",
+  credentials: [
+    "Formado em Medicina pela Universidade Federal de Pelotas (UFPel), em 2006",
+    "Título de Especialista em Ultrassonografia Geral, AMB/CBR (RQE 37.728)",
+    "Título de Especialista em Ginecologia e Obstetrícia, AMB/FEBRASGO (RQE 22.702)",
+  ],
+  bio: "Médico há 20 anos e ultrassonografista desde a formatura, em 2006. Com dois títulos de especialista, reuniu neste curso o que a prática diária ensina sobre fazer um Doppler confiável: método, ajuste fino do aparelho e interpretação segura.",
 };
 
 export const plans = [

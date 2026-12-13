@@ -12,7 +12,7 @@ import {
 import { HeroSection } from "@/components/sections/hero-section"
 import { PricingSection } from "@/components/sections/pricing-section"
 import { Button } from "@/components/ui/button"
-import { course } from "@/content"
+import { course, instructor } from "@/content"
 
 const nav = [
   ["O curso", "#curso"],
@@ -51,7 +51,7 @@ function Footer() {
     <footer className="border-t py-10 text-sm text-muted-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>© {new Date().getFullYear()} {course.brand}. Todos os direitos reservados.</p>
-        <p className="max-w-md sm:text-right">Curso destinado a médicos. O conteúdo é educacional e não substitui o julgamento clínico.</p>
+        <p className="max-w-md sm:text-right">Responsável: {instructor.name} · {instructor.registrations.map(([k, v]) => `${k} ${v}`).join(" · ")}. Curso destinado a médicos; o conteúdo é educacional e não substitui o julgamento clínico.</p>
       </div>
     </footer>
   )
