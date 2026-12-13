@@ -62,7 +62,7 @@ export const plans = [
     installments: "",
     features: [
       "Tudo do plano Teórico + Presencial",
-      "10 exames em pacientes reais",
+      "10 exames por aluno em pacientes reais",
       "Doppler transcraniano, carótidas e vertebrais",
       "Professor ao seu lado em cada exame",
     ],
