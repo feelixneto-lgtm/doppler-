@@ -17,8 +17,8 @@ const applications = [
 
 export function ApplicationsSection() {
   return (
-    <section className="scroll-mt-20 py-24" id="curso">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section className="scroll-mt-20 py-16 sm:py-24" id="curso">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <h2 className={h2}>Um exame à beira do leito que responde perguntas urgentes</h2>
           <p className="mt-6 max-w-md text-muted-foreground">
@@ -52,8 +52,8 @@ const modules = [
 
 export function CurriculumSection() {
   return (
-    <section className="scroll-mt-20 bg-white py-24" id="conteudo">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section className="scroll-mt-20 bg-white py-16 sm:py-24" id="conteudo">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 className={h2}>Da física ao laudo, em {course.modulesCount} módulos</h2>
           <p className="mt-6 max-w-md text-muted-foreground">
@@ -65,13 +65,15 @@ export function CurriculumSection() {
         <ol className="border-b border-ink/15">
           {modules.map((m, i) => (
             <li key={m.title} className="border-t border-ink/15">
-              <details className="group py-5" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-baseline gap-5 [&::-webkit-details-marker]:hidden">
-                  <span className="w-20 shrink-0 text-sm text-muted-foreground">Módulo {i + 1}</span>
-                  <span className="flex-1 text-lg font-semibold">{m.title}</span>
-                  <Plus className="size-5 shrink-0 self-center text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden />
+              <details className="group" open={i === 0}>
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-x-5 py-4 [&::-webkit-details-marker]:hidden">
+                  <span className="flex flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-5">
+                    <span className="shrink-0 text-sm text-muted-foreground sm:w-20">Módulo {i + 1}</span>
+                    <span className="text-lg font-semibold leading-snug">{m.title}</span>
+                  </span>
+                  <Plus className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden />
                 </summary>
-                <ul className="mt-3 space-y-1.5 pl-[6.25rem] text-muted-foreground max-sm:pl-0">
+                <ul className="space-y-1.5 pb-5 text-muted-foreground sm:pl-[6.25rem]">
                   {m.topics.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
@@ -101,7 +103,7 @@ export function CriteriaSection() {
           E, mais importante, saber quando eles enganam: ângulo de insonação, hiperfluxo, colaterais e condições
           sistêmicas.
         </p>
-        <dl className="mt-12 border-b border-ink/15">
+        <dl className="mt-8 sm:mt-12 border-b border-ink/15">
           {criteria.map((c) => (
             <div key={c.label} className="grid gap-x-8 gap-y-1 border-t border-ink/15 py-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-baseline">
               <dd className="display order-first text-5xl text-arterial tabular-nums sm:text-6xl">
@@ -132,8 +134,8 @@ const audience = [
 
 export function AudienceSection() {
   return (
-    <section className="bg-gel py-24">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section className="bg-gel py-16 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <h2 className={h2}>Para médicos que querem fazer e laudar o exame</h2>
           <p className="mt-6 max-w-md text-muted-foreground">
@@ -154,15 +156,15 @@ export function AudienceSection() {
 // ── Instrutor ───────────────────────────────────────────────
 export function InstructorSection() {
   return (
-    <section className="scroll-mt-20 bg-white py-24" id="instrutor">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+    <section className="scroll-mt-20 bg-white py-16 sm:py-24" id="instrutor">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:gap-12 sm:px-8 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
         <img
           src={instructor.photo}
           alt={`Foto de ${instructor.name}`}
           width={640}
           height={800}
           loading="lazy"
-          className="aspect-[4/5] w-full max-w-[320px] rounded-lg bg-console object-cover"
+          className="aspect-square w-full rounded-lg bg-console object-cover object-top sm:aspect-[4/5] sm:max-w-[320px]"
         />
         <div>
           <p className="text-muted-foreground">Quem ensina</p>
@@ -195,17 +197,17 @@ const faqs = [
 
 export function FaqSection() {
   return (
-    <section className="scroll-mt-20 py-24" id="faq">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section className="scroll-mt-20 py-16 sm:py-24" id="faq">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <h2 className={h2}>Perguntas frequentes</h2>
         <div className="border-b border-ink/15">
           {faqs.map((f) => (
-            <details key={f.q} className="group border-t border-ink/15 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group border-t border-ink/15">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold leading-snug [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <Plus className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden />
               </summary>
-              <p className="mt-3 max-w-2xl text-muted-foreground">{f.a}</p>
+              <p className="max-w-2xl pb-5 text-muted-foreground">{f.a}</p>
             </details>
           ))}
         </div>
@@ -217,7 +219,7 @@ export function FaqSection() {
 // ── CTA final ───────────────────────────────────────────────
 export function FinalCta() {
   return (
-    <section className="bg-console py-24 text-white">
+    <section className="bg-console py-16 sm:py-24 text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
           <h2 className="display max-w-3xl text-5xl sm:text-6xl lg:text-7xl">
@@ -227,7 +229,7 @@ export function FinalCta() {
             {course.turma}, {course.startDate.charAt(0).toLowerCase() + course.startDate.slice(1)}. Vagas presenciais limitadas.
           </p>
         </div>
-        <Button size="lg" variant="light" asChild>
+        <Button size="lg" variant="light" className="w-full sm:w-auto" asChild>
           <a href={course.checkoutUrl}>Ver planos e valores</a>
         </Button>
       </div>

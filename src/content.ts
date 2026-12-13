@@ -23,8 +23,8 @@ export const course = {
 
 export const venue = {
   name: "Hospital São Lucas",
-  street: "Rua Generoso Marquês, 2022 – Centro",
-  city: "Campo Largo – PR, 83601-050",
+  street: "Rua Generoso Marquês, 2022",
+  city: "Centro, Campo Largo – PR, 83601-050",
   photo: "hospital.jpg",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Hospital São Lucas, Rua Generoso Marquês, 2022, Campo Largo, PR"),
 };

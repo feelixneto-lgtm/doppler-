@@ -9,15 +9,15 @@ const perks = [
 
 export function GroupSection() {
   return (
-    <section className="scroll-mt-20 bg-venous py-24 text-white" id="grupo">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section className="scroll-mt-20 bg-venous py-16 sm:py-24 text-white" id="grupo">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div>
           <h2 className="display text-[2.6rem] sm:text-5xl lg:text-6xl">Ainda decidindo? Entre no grupo gratuito</h2>
           <p className="mt-6 max-w-md text-white/80">
             Participe sem custo e receba conteúdo do professor antes da abertura da turma. Você pode sair quando
             quiser.
           </p>
-          <Button size="lg" variant="light" className="mt-8" asChild>
+          <Button size="lg" variant="light" className="mt-8 w-full sm:w-auto" asChild>
             <a href={groupLink()} target="_blank" rel="noreferrer">
               Entrar no grupo do WhatsApp
             </a>

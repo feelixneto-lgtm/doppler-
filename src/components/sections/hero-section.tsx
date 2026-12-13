@@ -18,7 +18,7 @@ const item: Variants = {
 export function HeroSection() {
   return (
     <section className="bg-console text-white">
-      <div className="mx-auto max-w-6xl px-5 pb-14 pt-28 sm:px-8 lg:pt-36">
+      <div className="mx-auto max-w-6xl px-5 pb-12 pt-24 sm:px-8 sm:pb-14 sm:pt-28 lg:pt-36">
         <motion.div variants={container} initial="hidden" animate="visible">
           <motion.p variants={item} className="text-[15px] text-white/60">
             {course.turma}, {course.startDate.charAt(0).toLowerCase() + course.startDate.slice(1)}
@@ -31,7 +31,7 @@ export function HeroSection() {
               Curso para médicos: do ajuste do aparelho ao laudo. Aprenda a encontrar cada janela, medir as
               velocidades certas e interpretar o que elas significam para o seu paciente.
             </motion.p>
-            <motion.div variants={item} className="flex flex-wrap gap-3">
+            <motion.div variants={item} className="grid gap-3 sm:flex sm:flex-wrap">
               <Button size="lg" variant="light" asChild>
                 <a href={course.checkoutUrl}>Ver planos e valores</a>
               </Button>
@@ -42,7 +42,7 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        <div className="mt-14 border-t border-white/10 pt-8">
+        <div className="mt-10 border-t border-white/10 pt-6 sm:mt-14 sm:pt-8">
           <DopplerSpectrum />
         </div>
       </div>
