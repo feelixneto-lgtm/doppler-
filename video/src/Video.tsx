@@ -13,7 +13,7 @@ import {
 } from "remotion"
 
 // Mesma identidade do site
-const C = {
+export const C = {
   paper: "#f2f5f7",
   ink: "#0f2130",
   muted: "#4c5d6b",
@@ -24,7 +24,7 @@ const C = {
   blueLight: "#7fb2f0",
 }
 
-const display: CSSProperties = {
+export const display: CSSProperties = {
   fontFamily: "Archivo",
   fontStretch: "72%",
   fontWeight: 700,
@@ -32,9 +32,9 @@ const display: CSSProperties = {
   letterSpacing: "-0.01em",
   margin: 0,
 }
-const body: CSSProperties = { fontFamily: "Archivo", fontWeight: 400, margin: 0 }
+export const body: CSSProperties = { fontFamily: "Archivo", fontWeight: 400, margin: 0 }
 
-function useFont() {
+export function useFont() {
   const [handle] = useState(() => delayRender("Carregando fonte"))
   useEffect(() => {
     const font = new FontFace("Archivo", `url(${staticFile("Archivo.ttf")})`, { stretch: "62% 125%", weight: "100 900" })
@@ -46,7 +46,7 @@ function useFont() {
 }
 
 // Entrada suave (sobe e aparece) a partir de um quadro
-function useIn(delay = 0) {
+export function useIn(delay = 0) {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
   const s = spring({ frame: frame - delay, fps, config: { damping: 200 } })
@@ -73,7 +73,7 @@ function velocity(t: number) {
   return 0.6 - (0.6 - ED) * ((t - 0.36) / 0.64) ** 0.9
 }
 
-function Spectrum({ progress, height = 520, cycles = 3, calipers = 0 }: { progress: number; height?: number; cycles?: number; calipers?: number }) {
+export function Spectrum({ progress, height = 520, cycles = 3, calipers = 0 }: { progress: number; height?: number; cycles?: number; calipers?: number }) {
   const W = 900
   const H = height
   const y = (v: number) => H - v * 0.8 * H
